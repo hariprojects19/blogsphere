@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block body %}
+    <h3>Search Results</h3>
+    <div class="row">
+        {% for post in posts %}
+            {% include 'posts/includes/postcard.html' %}
+        {% empty %}
+            <h2>No Posts Related To Your Search Results!</h2>
+            <ul style="margin-left: 50px;">
+                 <li>Please check your spelling and try again.</li>
+                 <li>Try using different or more general keywords.</li>
+                 <li>Browse our latest posts or explore other categories.</li>
+                 <li>If you still can't find what you're looking for, contact us for assistance.</li>
+            </ul>
+        {% endfor %}
+    </div>
+    {% if total > 4 %}
+       <div class="container d-flex justify-content-center">
+            <nav aria-label="Page navigation example">
+                <ul class="pagination">
+                    {% if posts.has_previous %}
+                        <li class="page-item"><a class="page-link" href="?p={{posts.previous_page_number}}&query={{query}}">Previous</a></li>
+                        <li class="page-item"><a class="page-link" href="?p={{posts.previous_page_number}}&query={{query}}">{{posts.previous_page_number}}</a></li>
+                      {% endif %}
+
+                    <li class="page-item active"><a class="page-link" href="#">{{posts.number}}</a></li>
+                    {% if posts.has_next %}
+                        <li class="page-item"><a class="page-link" href="?p={{posts.next_page_number}}&query={{query}}">{{posts.next_page_number}}</a></li>
+                        <li class="page-item"><a class="page-link" href="?p={{posts.next_page_number}}&query={{query}}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    {% endif %}
+{% endblock body %}

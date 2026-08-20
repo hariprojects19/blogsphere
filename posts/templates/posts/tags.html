@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<h2 class="mb-4">
+    Posts for {{ selected_tag.name }}
+</h2>
+
+{% for post in tags %}
+
+    {% include "posts/includes/postcard.html" %}
+
+{% empty %}
+
+    <p>No posts found.</p>
+
+{% endfor %}
+
+{% endblock body %}
